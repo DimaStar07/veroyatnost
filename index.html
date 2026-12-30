@@ -1,23 +1,30 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вероятность и статистика</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
-main{max-width:940px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
-.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;margin:4px 0;color:#17697F}
-.q{font-size:15px;margin-bottom:8px}.opts{display:flex;flex-direction:column;gap:6px}.opts button{text-align:left}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
-.big{font-size:40px;text-align:center;margin:14px 0}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
-.stat{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-.stat .box{background:#fff;border:1px solid #E4E0D6;border-radius:10px;padding:8px 14px;text-align:center}
-.stat .box b{display:block;font-size:20px;color:#17697F}.stat .box span{font-size:12px;color:#5b6b73}</style></head>
-<body><header><h1>Вероятность и статистика</h1><div class="sub">Формулы, эксперименты с монетой и кубиком, задачи с проверкой.</div></header>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вероятность и статистика</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
+header{padding:36px 20px 20px;text-align:center;background:linear-gradient(180deg,#141b2d 0%,#0a0e1a 100%);border-bottom:1px solid #1e293b}
+h1{margin:0 0 8px;font-size:30px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#94a3b8;font-size:14px;max-width:600px;margin:0 auto}
+main{max-width:940px;margin:0 auto;padding:20px 16px 40px}
+h2{font-size:20px;margin:8px 0 14px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;justify-content:center}
+button{font:inherit;cursor:pointer;border:1px solid #1e293b;background:#141b2d;color:#cbd5e1;border-radius:10px;padding:8px 16px;transition:all .25s ease}
+button:hover{border-color:#3b82f6;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(59,130,246,.25)}
+button.on{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(139,92,246,.35)}
+.card{background:#141b2d;border:1px solid #1e293b;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:#3b82f6}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;margin:6px 0;color:#60a5fa}
+.q{font-size:15px;margin-bottom:10px}.opts{display:flex;flex-direction:column;gap:6px}.opts button{text-align:left}
+.fb{font-size:14px;margin-top:10px;display:none;background:#0f1526;border-left:3px solid #8b5cf6;border-radius:8px;padding:10px 12px}.fb.show{display:block}
+.ok{color:#34d399;font-weight:600}.bad{color:#f87171;font-weight:600}
+input{font:inherit;padding:8px 12px;border:1px solid #1e293b;border-radius:10px;background:#0f1526;color:#e2e8f0;transition:border-color .25s ease}
+input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.big{font-size:40px;text-align:center;margin:16px 0;color:#8b5cf6}
+.score{font-size:14px;color:#94a3b8;margin:8px 0 12px}.score b{color:#8b5cf6;font-size:16px}
+.stat{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stat .box{background:#141b2d;border:1px solid #1e293b;border-radius:10px;padding:10px 18px;text-align:center;transition:transform .25s ease,border-color .25s ease}
+.stat .box:hover{transform:translateY(-3px);border-color:#8b5cf6}
+.stat .box b{display:block;font-size:22px;color:#60a5fa}.stat .box span{font-size:12px;color:#94a3b8}
+b{color:#e2e8f0}</style></head>
+<body><header><h1>🎲 Вероятность и статистика</h1><div class="sub">Формулы, эксперименты с монетой и кубиком, задачи с проверкой.</div></header>
 <main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
 var FORM=[
@@ -42,11 +49,11 @@ var tabs=document.getElementById('tabs'),content=document.getElementById('conten
 var tabsData=['Формулы','Монета','Кубик','Задачи'];var cur=0;
 function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
 function render(){renderTabs();var c=content;c.innerHTML='';
- if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Формулы</h2>';
-  FORM.forEach(function(f){var x=document.createElement('div');x.className='card';x.innerHTML='<b>'+f[0]+'</b><div class="f">'+f[1]+'</div><div style="color:#5b6b73;font-size:13px">'+f[2]+'</div>';d.appendChild(x);});c.appendChild(d);}
- else if(cur===1){var d=document.createElement('div');d.innerHTML='<h2>Монета: бросай и смотри частоту</h2>';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>📘 Формулы</h2>';
+  FORM.forEach(function(f){var x=document.createElement('div');x.className='card';x.innerHTML='<b>'+f[0]+'</b><div class="f">'+f[1]+'</div><div style="color:#94a3b8;font-size:13px">'+f[2]+'</div>';d.appendChild(x);});c.appendChild(d);}
+ else if(cur===1){var d=document.createElement('div');d.innerHTML='<h2>🪙 Монета: бросай и смотри частоту</h2>';
   var row=document.createElement('div');row.className='row';
-  row.innerHTML='<button id="flip">Бросить</button><button id="reset">Сброс</button>';d.appendChild(row);
+  row.innerHTML='<button id="flip">🪙 Бросить</button><button id="reset">Сброс</button>';d.appendChild(row);
   var big=document.createElement('div');big.className='big';big.id='last';big.textContent='—';d.appendChild(big);
   var st=document.createElement('div');st.className='stat';st.innerHTML='<div class="box"><b id="tn">0</b><span>бросков</span></div><div class="box"><b id="on">0</b><span>орлов</span></div><div class="box"><b id="ot">—</b><span>частота орла</span></div>';d.appendChild(st);
   var n=0,orel=0;
@@ -54,9 +61,9 @@ function render(){renderTabs();var c=content;c.innerHTML='';
    document.getElementById('tn').textContent=n;document.getElementById('on').textContent=orel;document.getElementById('ot').textContent=(orel/n).toFixed(2);};
   document.getElementById('reset').onclick=function(){n=0;orel=0;document.getElementById('last').textContent='—';document.getElementById('tn').textContent=0;document.getElementById('on').textContent=0;document.getElementById('ot').textContent='—';};
   var note=document.createElement('div');note.className='card';note.style.marginTop='12px';note.innerHTML='<b>Наблюдение:</b> при малом числе бросков частота скачет, при большом — стремится к 0,5. Это и есть статистическая вероятность.';d.appendChild(note);c.appendChild(d);}
- else if(cur===2){var d=document.createElement('div');d.innerHTML='<h2>Кубик: бросай и смотри частоту</h2>';
+ else if(cur===2){var d=document.createElement('div');d.innerHTML='<h2>🎲 Кубик: бросай и смотри частоту</h2>';
   var row=document.createElement('div');row.className='row';
-  row.innerHTML='<button id="roll">Бросить</button><button id="reset2">Сброс</button>';d.appendChild(row);
+  row.innerHTML='<button id="roll">🎲 Бросить</button><button id="reset2">Сброс</button>';d.appendChild(row);
   var big=document.createElement('div');big.className='big';big.id='last2';big.textContent='—';d.appendChild(big);
   var st=document.createElement('div');st.className='stat';st.innerHTML='<div class="box"><b id="tn2">0</b><span>бросков</span></div><div class="box"><b id="s6">0</b><span>шестёрок</span></div><div class="box"><b id="f6">—</b><span>частота 6</span></div>';d.appendChild(st);
   var n=0,six=0;
@@ -64,7 +71,7 @@ function render(){renderTabs();var c=content;c.innerHTML='';
    document.getElementById('tn2').textContent=n;document.getElementById('s6').textContent=six;document.getElementById('f6').textContent=(six/n).toFixed(2);};
   document.getElementById('reset2').onclick=function(){n=0;six=0;document.getElementById('last2').textContent='—';document.getElementById('tn2').textContent=0;document.getElementById('s6').textContent=0;document.getElementById('f6').textContent='—';};
   var note=document.createElement('div');note.className='card';note.style.marginTop='12px';note.innerHTML='<b>Наблюдение:</b> теоретическая вероятность 6 — 1/6 ≈ 0,167. При 100+ бросках частота подбирается к ней.';d.appendChild(note);c.appendChild(d);}
- else{var d=document.createElement('div');d.innerHTML='<h2>Задачи</h2>';var done=0;
+ else{var d=document.createElement('div');d.innerHTML='<h2>✏️ Задачи</h2>';var done=0;
   TASKS.forEach(function(t,i){var x=document.createElement('div');x.className='card';
    x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
    var inp=x.querySelector('input'),fb=x.querySelector('.fb'),btns=x.querySelectorAll('button');
